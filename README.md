@@ -60,22 +60,18 @@ projects/finance-calc/
    git push -u origin main
    ```
 3. 저장소 **Settings → Pages → Build and deployment**에서
-   Source를 `Deploy from a branch`, Branch를 `main` / `/ (root)`로 지정합니다.
+   Source를 `Deploy from a branch`, Branch를 `main` / `/ (root)`로 지정하고 Save를 누릅니다.
 4. 잠시 후 `https://<사용자명>.github.io/finance-calc/` 에서 열립니다.
 
 > 사용자 사이트(`<사용자명>.github.io`)로 쓰려면 저장소 이름을 `<사용자명>.github.io`로 만들고 같은 방식으로 올리면 됩니다.
 
-## 배포 후 바꿔야 할 것 (도메인)
+## 주소(도메인) 설정
 
-`index.html`에서 `https://YOUR-DOMAIN.example/` 를 실제 주소로 교체하세요.
+기본 주소는 GitHub Pages 프로젝트 사이트 기준으로 채워 두었습니다: `https://kidrain-hash.github.io/finance-calc/`
+(위치: `<link rel="canonical">`, `og:url`, JSON-LD `"url"`, `robots.txt`의 `Sitemap:`, `sitemap.xml`의 `<loc>`)
 
-- `<link rel="canonical">`
-- `og:url`, `twitter` 관련 URL
-- JSON-LD의 `"url"`
-- `robots.txt`의 `Sitemap:` 주소
-- `sitemap.xml`의 `<loc>`
-
-커스텀 도메인을 쓴다면 저장소에 `CNAME` 파일도 추가합니다.
+커스텀 도메인을 붙인다면 이 다섯 곳을 새 주소로 바꾸고, 저장소 루트에 `CNAME` 파일(도메인 한 줄)을 추가하세요.
+`og:image` 태그는 주석 처리해 두었으니 1200×630 이미지를 `assets/og-image.png`로 올린 뒤 주석을 풀면 됩니다.
 
 ## 광고·후원 배너 넣는 곳
 

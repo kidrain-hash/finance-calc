@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# 도메인 확정 후 실제 주소로 바꿔 주세요.
-Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
+# 커스텀 도메인을 쓰면 아래 주소를 바꿔 주세요.
+Sitemap: https://kidrain-hash.github.io/finance-calc/sitemap.xml
