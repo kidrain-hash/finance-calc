@@ -588,6 +588,36 @@ main { padding-bottom: 8px; }
 }
 .tips li strong { color: var(--navy); font-weight: 700; }
 
+
+/* ---------- about (사이트 소개) ---------- */
+.about {
+  margin-top: 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px 24px;
+  box-shadow: var(--shadow-soft);
+}
+.about h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.about h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 18px;
+}
+.about p {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.about h2 + p { margin-top: 0; }
+
 /* ---------- footer ---------- */
 .site-footer {
   margin-top: 26px;
@@ -608,6 +638,9 @@ main { padding-bottom: 8px; }
   margin-bottom: 6px;
 }
 .copyright { margin-top: 10px; }
+
+.footer-links { margin-top: 8px; }
+.footer-links a { color: var(--navy); font-weight: 600; text-decoration: underline; font-size: 12.5px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
@@ -659,7 +692,7 @@ main { padding-bottom: 8px; }
 }
 
 @media print {
-  .site-header, .tabs, .form-card, .ad-slot, .tips, .site-footer { display: none !important; }
+  .site-header, .tabs, .form-card, .ad-slot, .tips, .about, .site-footer { display: none !important; }
   .panel { display: none !important; }
   .panel.is-active { display: block !important; }
   .result-card { box-shadow: none; border: 1px solid #ccc; }
