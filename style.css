@@ -135,15 +135,14 @@ a { color: inherit; }
 /* 광고를 넣을 때: <div class="ad-slot ad-slot-top"> 안에 광고 스크립트를 넣고
    아래 규칙의 min-height를 원하는 높이로 조정하세요. */
 .ad-slot:empty { display: none; }
+/* 광고가 들어오면 이 영역이 나타납니다. 높이는 광고 스크립트가 정하고,
+   아래 min-height는 광고 로딩 전 레이아웃이 흔들리지 않게 잡아 두는 값입니다. */
 .ad-slot:not(:empty) {
   min-height: 90px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 16px auto;
-  background: #fff;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius);
 }
 
 /* ---------- intro ---------- */
@@ -552,6 +551,16 @@ main { padding-bottom: 8px; }
 .chart .value-text { font-size: 10.5px; fill: #1f3b63; font-weight: 700; font-family: var(--font); }
 
 /* ---------- tips ---------- */
+.noscript {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: var(--radius);
+  color: #9a3412;
+  font-size: 13.5px;
+}
+
 .tips {
   margin-top: 26px;
   background: #fff;
@@ -630,7 +639,17 @@ main { padding-bottom: 8px; }
   .segmented-3 .seg { font-size: 12px; }
   .result-big { font-size: 30px; }
   .result-card { border-radius: 16px; }
-  .tips { padding: 18px 16px; }
+  .noscript {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: var(--radius);
+  color: #9a3412;
+  font-size: 13.5px;
+}
+
+.tips { padding: 18px 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
