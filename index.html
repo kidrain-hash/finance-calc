@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>재테크·주식 계산기 | 물타기·수익률·복리·대출 이자</title>
+
+<!-- ===== SEO ===== -->
+<meta name="description" content="주식 물타기 평단가, 국내·해외주식 수익률과 양도세, 복리 적립식 투자, 대출 이자를 한 화면에서 계산합니다. 설치·회원가입 없이 무료, 모바일에 최적화된 재테크 계산기.">
+<meta name="keywords" content="물타기 계산기, 평단가 계산기, 주식 수익률 계산기, 해외주식 양도세, 복리 계산기, 적립식 투자, 대출 이자 계산기, 원리금균등">
+<meta name="author" content="재테크 계산기">
+<meta name="robots" content="index, follow">
+<!-- 도메인 확정 후 아래 canonical / og:url / og:image 주소를 실제 주소로 바꾸세요. -->
+<link rel="canonical" href="https://YOUR-DOMAIN.example/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="재테크·주식 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="재테크·주식 계산기 | 물타기·수익률·복리·대출 이자">
+<meta property="og:description" content="물타기 평단가부터 해외주식 양도세, 복리 적립식 투자, 대출 이자까지. 무료로 바로 계산하세요.">
+<meta property="og:url" content="https://YOUR-DOMAIN.example/">
+<!-- og:image: 1200x630 이미지를 준비한 뒤 주석을 풀고 경로를 바꾸세요.
+<meta property="og:image" content="https://YOUR-DOMAIN.example/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+-->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="재테크·주식 계산기">
+<meta name="twitter:description" content="물타기·수익률·복리·대출 이자를 한 번에 계산하는 무료 계산기.">
+
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Cpath d='M14 44l11-12 9 7 16-19' fill='none' stroke='%2334d399' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "재테크·주식 계산기",
+  "url": "https://YOUR-DOMAIN.example/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "browserRequirements": "자바스크립트가 필요합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "주식 물타기 평단가, 국내·해외주식 수익률과 세금, 복리 적립식 투자, 대출 이자를 계산하는 무료 웹 계산기.",
+  "featureList": [
+    "주식 물타기(평단가) 계산",
+    "국내·해외주식 수익률 및 세금 계산",
+    "복리 적립식 투자 계산과 연도별 차트",
+    "대출 이자 및 상환 방식별 계산"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22"><path d="M4 24l8-9 6 5L28 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>재테크 계산기</strong>
+        <small>돈 계산, 30초면 끝</small>
+      </span>
+    </a>
+    <nav class="quick-nav" aria-label="계산기 바로가기">
+      <a href="#averaging">물타기</a>
+      <a href="#returns">수익률</a>
+      <a href="#compound">복리</a>
+      <a href="#loan">대출</a>
+    </nav>
+  </div>
+</header>
+
+<!-- AD_SLOT_TOP: 애드센스/후원 배너 영역. 지금은 비워 두어 화면이 깔끔합니다. -->
+<div class="ad-slot ad-slot-top" aria-hidden="true"></div>
+
+<main id="main" class="wrap">
+  <section class="intro">
+    <h1>재테크·주식 계산기</h1>
+    <p>물타기 평단가부터 해외주식 양도세, 복리 적립식 투자, 대출 이자까지 — 숫자만 넣으면 바로 계산됩니다.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab is-active" role="tab" id="tab-averaging" aria-controls="panel-averaging" aria-selected="true" data-panel="averaging">
+      <span class="tab-ico" aria-hidden="true">↘</span>물타기
+    </button>
+    <button class="tab" role="tab" id="tab-returns" aria-controls="panel-returns" aria-selected="false" tabindex="-1" data-panel="returns">
+      <span class="tab-ico" aria-hidden="true">%</span>수익률·세금
+    </button>
+    <button class="tab" role="tab" id="tab-compound" aria-controls="panel-compound" aria-selected="false" tabindex="-1" data-panel="compound">
+      <span class="tab-ico" aria-hidden="true">∿</span>복리
+    </button>
+    <button class="tab" role="tab" id="tab-loan" aria-controls="panel-loan" aria-selected="false" tabindex="-1" data-panel="loan">
+      <span class="tab-ico" aria-hidden="true">₩</span>대출 이자
+    </button>
+  </div>
+
+  <!-- ============================================================
+       1. 물타기 계산기
+  ============================================================= -->
+  <section class="panel is-active" id="panel-averaging" role="tabpanel" aria-labelledby="tab-averaging">
+    <div class="calc-grid">
+      <form class="card form-card" id="form-averaging" novalidate>
+        <h2 class="card-title">보유 현황</h2>
+
+        <div class="field">
+          <label for="avg-price">현재 평균 매입단가</label>
+          <div class="input-wrap">
+            <input id="avg-price" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="50,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="avg-qty">보유 수량</label>
+          <div class="input-wrap">
+            <input id="avg-qty" class="num" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="100">
+            <span class="unit">주</span>
+          </div>
+        </div>
+
+        <div class="divider" role="presentation"></div>
+
+        <h2 class="card-title">추가 매수</h2>
+
+        <div class="field">
+          <label for="avg-add-price">추가 매수 단가</label>
+          <div class="input-wrap">
+            <input id="avg-add-price" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="40,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">입력 방식</span>
+          <div class="segmented" role="group" aria-label="추가 매수 입력 방식">
+            <button type="button" class="seg is-active" data-mode="qty" aria-pressed="true">수량으로</button>
+            <button type="button" class="seg" data-mode="amount" aria-pressed="false">투자금으로</button>
+          </div>
+        </div>
+
+        <div class="field" id="avg-qty-field">
+          <label for="avg-add-qty">추가 매수 수량</label>
+          <div class="input-wrap">
+            <input id="avg-add-qty" class="num" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="100">
+            <span class="unit">주</span>
+          </div>
+        </div>
+
+        <div class="field" id="avg-amount-field" hidden>
+          <label for="avg-add-amount">추가 투자금</label>
+          <div class="input-wrap">
+            <input id="avg-add-amount" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="4,000,000">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-add="100000" data-target="avg-add-amount">+10만</button>
+            <button type="button" class="chip" data-add="500000" data-target="avg-add-amount">+50만</button>
+            <button type="button" class="chip" data-add="1000000" data-target="avg-add-amount">+100만</button>
+            <button type="button" class="chip" data-add="5000000" data-target="avg-add-amount">+500만</button>
+            <button type="button" class="chip chip-clear" data-clear="avg-add-amount">지우기</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="avg-current">현재가 <span class="optional">(선택)</span></label>
+          <div class="input-wrap">
+            <input id="avg-current" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="손익 계산 시 입력" value="45,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" data-reset="averaging">초기화</button>
+        </div>
+      </form>
+
+      <aside class="card result-card" aria-live="polite">
+        <div class="result-hero">
+          <span class="result-label">새 평균 매입단가</span>
+          <strong class="result-big" id="avg-out-price">₩0</strong>
+          <span class="badge" id="avg-out-delta">평단가 변동 —</span>
+        </div>
+
+        <dl class="stat-list">
+          <div><dt>총 보유 수량</dt><dd id="avg-out-qty">0주</dd></div>
+          <div><dt>총 매수 금액</dt><dd id="avg-out-cost">₩0</dd></div>
+          <div><dt>추가 투자금</dt><dd id="avg-out-add">₩0</dd></div>
+          <div><dt>추가 매수 수량</dt><dd id="avg-out-addqty">0주</dd></div>
+        </dl>
+
+        <div class="pl-box" id="avg-pl-box" hidden>
+          <h3>현재가 기준</h3>
+          <dl class="stat-list">
+            <div><dt>평가금액</dt><dd id="avg-out-value">₩0</dd></div>
+            <div><dt>평가손익</dt><dd id="avg-out-pl">₩0</dd></div>
+            <div><dt>수익률</dt><dd id="avg-out-rate">0%</dd></div>
+          </dl>
+          <p class="hint">기존 평단가 대비 수익률 <strong id="avg-out-oldrate">—</strong></p>
+        </div>
+
+        <p class="hint" id="avg-note">수수료·세금은 반영하지 않은 단순 평균값입니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. 수익률·세금 계산기
+  ============================================================= -->
+  <section class="panel" id="panel-returns" role="tabpanel" aria-labelledby="tab-returns" hidden>
+    <div class="calc-grid">
+      <form class="card form-card" id="form-returns" novalidate>
+        <h2 class="card-title">거래 정보</h2>
+
+        <div class="field">
+          <span class="label">시장</span>
+          <div class="segmented" role="group" aria-label="시장 선택">
+            <button type="button" class="seg is-active" data-market="domestic" aria-pressed="true">국내 주식</button>
+            <button type="button" class="seg" data-market="foreign" aria-pressed="false">해외(미국) 주식</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ret-buy">매수 단가</label>
+          <div class="input-wrap">
+            <input id="ret-buy" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="10,000">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ret-sell">매도 단가</label>
+          <div class="input-wrap">
+            <input id="ret-sell" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="13,500">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ret-qty">수량</label>
+          <div class="input-wrap">
+            <input id="ret-qty" class="num" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="100">
+            <span class="unit">주</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ret-fee">수수료율 <span class="optional">(매수·매도 각각)</span></label>
+          <div class="input-wrap">
+            <input id="ret-fee" class="rate" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0.015">
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="field" id="ret-tax-field">
+          <label for="ret-tax">거래세율 <span class="optional">(매도 시)</span></label>
+          <div class="input-wrap">
+            <input id="ret-tax" class="rate" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0.15">
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" data-reset="returns">초기화</button>
+        </div>
+      </form>
+
+      <aside class="card result-card" aria-live="polite">
+        <div class="result-hero">
+          <span class="result-label" id="ret-hero-label">세후 순수익</span>
+          <strong class="result-big" id="ret-out-net">₩0</strong>
+          <span class="badge" id="ret-out-rate">실질 수익률 —</span>
+        </div>
+
+        <dl class="stat-list">
+          <div><dt>매수 금액</dt><dd id="ret-out-buy">₩0</dd></div>
+          <div><dt>매도 금액</dt><dd id="ret-out-sell">₩0</dd></div>
+          <div><dt>세전 수익</dt><dd id="ret-out-gross">₩0</dd></div>
+          <div><dt>수수료 합계</dt><dd id="ret-out-fee">₩0</dd></div>
+          <div><dt id="ret-tax-label">거래세</dt><dd id="ret-out-tax">₩0</dd></div>
+        </dl>
+
+        <p class="hint" id="ret-note"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. 복리 투자 계산기
+  ============================================================= -->
+  <section class="panel" id="panel-compound" role="tabpanel" aria-labelledby="tab-compound" hidden>
+    <div class="calc-grid">
+      <form class="card form-card" id="form-compound" novalidate>
+        <h2 class="card-title">투자 계획</h2>
+
+        <div class="field">
+          <label for="cmp-initial">초기 투자금</label>
+          <div class="input-wrap">
+            <input id="cmp-initial" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="10,000,000">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-add="1000000" data-target="cmp-initial">+100만</button>
+            <button type="button" class="chip" data-add="5000000" data-target="cmp-initial">+500만</button>
+            <button type="button" class="chip" data-add="10000000" data-target="cmp-initial">+1,000만</button>
+            <button type="button" class="chip chip-clear" data-clear="cmp-initial">지우기</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cmp-monthly">월 적립금</label>
+          <div class="input-wrap">
+            <input id="cmp-monthly" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="300,000">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-add="100000" data-target="cmp-monthly">+10만</button>
+            <button type="button" class="chip" data-add="300000" data-target="cmp-monthly">+30만</button>
+            <button type="button" class="chip" data-add="500000" data-target="cmp-monthly">+50만</button>
+            <button type="button" class="chip chip-clear" data-clear="cmp-monthly">지우기</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cmp-rate">예상 연 수익률</label>
+          <div class="input-wrap">
+            <input id="cmp-rate" class="rate" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="7">
+            <span class="unit">%</span>
+          </div>
+          <p class="hint">매월 복리로 계산합니다(연 수익률을 월 수익률로 환산).</p>
+        </div>
+
+        <div class="field">
+          <label for="cmp-years">투자 기간</label>
+          <div class="input-wrap">
+            <input id="cmp-years" class="num" type="text" inputmode="numeric" autocomplete="off" placeholder="0" maxlength="2" value="20">
+            <span class="unit">년</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-set="5" data-target="cmp-years">5년</button>
+            <button type="button" class="chip" data-set="10" data-target="cmp-years">10년</button>
+            <button type="button" class="chip" data-set="20" data-target="cmp-years">20년</button>
+            <button type="button" class="chip" data-set="30" data-target="cmp-years">30년</button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" data-reset="compound">초기화</button>
+        </div>
+      </form>
+
+      <aside class="card result-card" aria-live="polite">
+        <div class="result-hero">
+          <span class="result-label">최종 예상 자산</span>
+          <strong class="result-big" id="cmp-out-total">₩0</strong>
+          <span class="badge" id="cmp-out-mult">원금의 —</span>
+        </div>
+
+        <dl class="stat-list">
+          <div><dt>총 원금</dt><dd id="cmp-out-principal">₩0</dd></div>
+          <div><dt>복리 수익금</dt><dd id="cmp-out-gain">₩0</dd></div>
+          <div><dt>총 수익률</dt><dd id="cmp-out-rate">0%</dd></div>
+        </dl>
+
+        <figure class="chart-figure">
+          <figcaption>연도별 자산 성장</figcaption>
+          <div class="chart" id="cmp-chart" role="img" aria-label="연도별 자산 성장 막대 차트"></div>
+        </figure>
+        <p class="hint">물가 상승률과 세금은 반영하지 않은 단순 복리 결과입니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. 대출 이자 계산기
+  ============================================================= -->
+  <section class="panel" id="panel-loan" role="tabpanel" aria-labelledby="tab-loan" hidden>
+    <div class="calc-grid">
+      <form class="card form-card" id="form-loan" novalidate>
+        <h2 class="card-title">대출 조건</h2>
+
+        <div class="field">
+          <label for="loan-principal">대출 원금</label>
+          <div class="input-wrap">
+            <input id="loan-principal" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="300,000,000">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-add="10000000" data-target="loan-principal">+1,000만</button>
+            <button type="button" class="chip" data-add="50000000" data-target="loan-principal">+5,000만</button>
+            <button type="button" class="chip" data-add="100000000" data-target="loan-principal">+1억</button>
+            <button type="button" class="chip chip-clear" data-clear="loan-principal">지우기</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="loan-rate">연 이자율</label>
+          <div class="input-wrap">
+            <input id="loan-rate" class="rate" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="4.5">
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="loan-term">대출 기간</label>
+          <div class="input-row">
+            <div class="input-wrap">
+              <input id="loan-term" class="num" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="30">
+              <span class="unit" id="loan-term-unit">년</span>
+            </div>
+            <div class="segmented segmented-sm" role="group" aria-label="기간 단위">
+              <button type="button" class="seg is-active" data-term-unit="year" aria-pressed="true">년</button>
+              <button type="button" class="seg" data-term-unit="month" aria-pressed="false">개월</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">상환 방식</span>
+          <div class="segmented segmented-3" role="group" aria-label="상환 방식">
+            <button type="button" class="seg is-active" data-method="equal" aria-pressed="true">원리금균등</button>
+            <button type="button" class="seg" data-method="principal" aria-pressed="false">원금균등</button>
+            <button type="button" class="seg" data-method="bullet" aria-pressed="false">만기일시</button>
+          </div>
+          <p class="hint" id="loan-method-hint">매월 원금과 이자를 합쳐 같은 금액을 냅니다.</p>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" data-reset="loan">초기화</button>
+        </div>
+      </form>
+
+      <aside class="card result-card" aria-live="polite">
+        <div class="result-hero">
+          <span class="result-label" id="loan-hero-label">월 납입금</span>
+          <strong class="result-big" id="loan-out-payment">₩0</strong>
+          <span class="badge" id="loan-out-sub">총 360회 납입</span>
+        </div>
+
+        <dl class="stat-list">
+          <div><dt>총 이자</dt><dd id="loan-out-interest">₩0</dd></div>
+          <div><dt>총 상환금액</dt><dd id="loan-out-total">₩0</dd></div>
+          <div><dt>월 평균 납입금</dt><dd id="loan-out-avg">₩0</dd></div>
+          <div><dt>이자 비중</dt><dd id="loan-out-ratio">0%</dd></div>
+        </dl>
+
+        <p class="hint" id="loan-note">실제 금융사 조건(인지세, 중도상환수수료, 우대금리)에 따라 달라질 수 있습니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tips">
+    <h2>알아두면 좋은 점</h2>
+    <ul>
+      <li><strong>물타기는 비중 관리가 핵심입니다.</strong> 평단가가 내려가도 보유 비중이 커지면 하락 시 손실도 함께 커집니다.</li>
+      <li><strong>해외주식 양도세는 연간 기준입니다.</strong> 미국 주식 매매차익에서 250만 원을 공제한 뒤 22%(지방세 포함)를 다음 해 5월에 신고·납부합니다.</li>
+      <li><strong>국내 주식은 개인 투자자의 양도차익에 세금이 없습니다.</strong> 대신 매도할 때 거래세(코스피 0.15% 수준)가 붙습니다.</li>
+      <li><strong>복리 계산기는 참고용입니다.</strong> 실제 수익률은 매년 달라지며, 수수료·세금·물가를 반영하면 결과가 줄어듭니다.</li>
+      <li><strong>대출은 총 이자로 비교하세요.</strong> 금리가 같아도 상환 방식에 따라 총 이자와 초기 부담이 달라집니다.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- AD_SLOT_BOTTOM: 하단 광고/후원 배너 영역. -->
+<div class="ad-slot ad-slot-bottom" aria-hidden="true"></div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">재테크 계산기</p>
+    <p>모든 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 투자 권유나 세무 자문이 아닙니다. 실제 세율·수수료는 금융기관과 개인 상황에 따라 다를 수 있습니다.</p>
+    <p class="copyright">© 2026 재테크 계산기 · 무료로 제공됩니다.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
