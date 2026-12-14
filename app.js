@@ -788,11 +788,13 @@
       });
     });
 
-    // 상단 바로가기
+    // 상단 바로가기 (같은 페이지 안의 탭 링크만 처리하고, 다른 페이지 링크는 그대로 이동)
     $$('.quick-nav a').forEach(function (link) {
       link.addEventListener('click', function (e) {
+        var href = link.getAttribute('href') || '';
+        if (href.charAt(0) !== '#') return;
         e.preventDefault();
-        var name = link.getAttribute('href').replace('#', '').replace('panel-', '');
+        var name = href.replace('#', '').replace('panel-', '');
         activateTab(name);
         var main = document.getElementById('main');
         if (main) main.scrollIntoView({ behavior: 'smooth', block: 'start' });

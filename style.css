@@ -698,3 +698,291 @@ main { padding-bottom: 8px; }
   .result-card { box-shadow: none; border: 1px solid #ccc; }
   body { background: #fff; }
 }
+
+/* =========================================================
+   안내·가이드 페이지 (pension.html / tax-card.html /
+   hometown-tax.html) 공용 스타일
+   ========================================================= */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.page-nav a {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy-2);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.page-nav a:hover { background: #eef2f7; border-color: var(--line-strong); }
+.page-nav a[aria-current="page"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.crumb {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-top: 18px;
+}
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--navy); text-decoration: underline; }
+.crumb span { margin: 0 5px; color: var(--line-strong); }
+
+.intro .lede { max-width: 720px; }
+.intro .updated {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* 결과 카드 안의 보조 줄 */
+.result-sub {
+  padding: 0 22px 16px;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.field-row .field { margin-bottom: 16px; }
+
+.select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: #fbfcfe;
+}
+.select-wrap:focus-within {
+  border-color: var(--mint-dark);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, .14);
+}
+.select-wrap select {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 12px 12px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.select-wrap::after {
+  content: "▾";
+  padding-right: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* 본문 가이드 */
+.guide {
+  margin-top: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 26px 26px 28px;
+  box-shadow: var(--shadow-soft);
+}
+.guide h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.guide > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.guide h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy-2);
+  margin-top: 20px;
+}
+.guide p {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+.guide ul, .guide ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 7px;
+}
+.guide li {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.guide li strong, .guide p strong { color: var(--navy); font-weight: 700; }
+.guide a { color: var(--blue); }
+
+.data-table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.data-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-bottom: 6px;
+}
+.data-table th, .data-table td {
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.data-table th {
+  background: #f4f7fb;
+  color: var(--navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.data-table td.num { text-align: right; }
+.data-table tr.is-hl td { background: var(--mint-soft); font-weight: 700; color: var(--navy); }
+
+.table-scroll { overflow-x: auto; }
+
+.callout {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+.callout strong { color: var(--navy); }
+.callout p { margin: 0; font-size: 13.5px; }
+.callout p + p { margin-top: 6px; }
+.callout--tip { background: var(--mint-soft); border-color: #a7f3d0; }
+.callout--warn { background: #fff7ed; border-color: #fed7aa; }
+.callout--warn strong { color: #9a3412; }
+
+.faq { margin-top: 12px; display: grid; gap: 8px; }
+.faq details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fbfcfe;
+  padding: 12px 16px;
+}
+.faq details[open] { background: #fff; border-color: var(--line-strong); }
+.faq summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q. "; color: var(--mint-dark); }
+.faq details p {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+/* index 새 계산기 카드 */
+.tool-links {
+  margin-top: 26px;
+}
+.tool-links h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.tool-card {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 16px 18px;
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
+  transition: border-color .15s, transform .12s, box-shadow .15s;
+}
+.tool-card:hover {
+  border-color: var(--mint);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+.tool-card .ico {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--mint-soft);
+  color: var(--mint-dark);
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+.tool-card strong {
+  display: block;
+  font-size: 14px;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+.tool-card span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .tool-grid { grid-template-columns: minmax(0, 1fr); }
+  .guide { padding: 20px 18px 22px; }
+  .guide h2 { font-size: 16.5px; }
+}
+
+@media (max-width: 560px) {
+  .field-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .guide { padding: 18px 14px 20px; border-radius: 16px; }
+  .guide p, .guide li { font-size: 14px; }
+  .data-table { font-size: 12.5px; }
+  .data-table th, .data-table td { padding: 7px 8px; }
+  .result-sub { padding: 0 20px 14px; }
+  .footer-links a { display: inline-block; margin: 2px 10px 2px 0; }
+}
