@@ -411,16 +411,23 @@
     $$('input').forEach(function (input) {
       if (input.id) window.__defaults[input.id] = input.value;
     });
+    $$('select').forEach(function (select) {
+      if (select.id) window.__defaults[select.id] = select.value;
+    });
   }
 
   function resetForm(name) {
     var form = document.getElementById('form-' + name);
     if (!form) return;
-    $$('input', form).forEach(function (input) {
-      if (input.id && Object.prototype.hasOwnProperty.call(window.__defaults, input.id)) {
-        input.value = window.__defaults[input.id];
+    $$('input, select', form).forEach(function (field) {
+      if (field.id && Object.prototype.hasOwnProperty.call(window.__defaults, field.id)) {
+        field.value = window.__defaults[field.id];
       }
     });
+    if (name === 'card') {
+      var sel = document.getElementById('card-mrate');
+      if (sel) marginalRate = toNumber(sel.value);
+    }
     if (name === 'hometown') {
       disasterMode = false;
       $$('[data-disaster]').forEach(function (b) {
