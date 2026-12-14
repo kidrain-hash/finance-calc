@@ -758,10 +758,11 @@ main { padding-bottom: 8px; }
 
 .field-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
-.field-row .field { margin-bottom: 16px; }
+.field-row .field { margin-bottom: 16px; min-width: 0; }
+.field-row .input-wrap { min-width: 0; }
 
 .select-wrap {
   position: relative;
