@@ -287,7 +287,7 @@
 
     $$('.chip[data-set]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var target = document.getElementById(btn.getAttribute('data-set'));
+        var target = document.getElementById(btn.getAttribute('data-target'));
         if (!target) return;
         target.value = btn.getAttribute('data-set');
         target.dispatchEvent(new Event('input', { bubbles: true }));
